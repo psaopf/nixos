@@ -19,4 +19,9 @@
   ### PRINTING ###
 
   services.printing.enable = true;
+
+  ### D-BUS ###
+
+  # dbus-broker: faster, lighter reimplementation of dbus-daemon.
+  services.dbus.implementation = "broker";
 }

@@ -6,41 +6,43 @@
   # Peripherals
   hardware.openrazer.enable = true;
 
-  # Mullvad: daemon + GUI (gui.enable adds pkgs.mullvad-vpn to systemPackages)
+  # Mullvad daemon + desktop GUI.
   services.mullvad-vpn = {
     enable = true;
     gui.enable = true;
   };
 
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk17;   # same as CI; sets JAVA_HOME and puts java on PATH
+  };
+
   environment.systemPackages = with pkgs; [
     # terminal
-    ghostty
-    btop
+    alacritty   # Rust GPU terminal, replaces ghostty (no tabs: use windows)
+    bottom      # Rust system monitor (`btm`), replaces btop
 
     # peripherals
-    razergenie
-    polychromatic
-    openrgb
-    cheese
-    v4l-utils
+    razergenie  # openrazer GUI (no tray daemon); polychromatic/openrgb dropped
+    snapshot    # GNOME camera app (Rust), replaces cheese
 
     # comms
     discord
 
-    # dev
+    # dev (Zed editor is installed via home-manager in modules/zed.nix)
     python3
     ffmpeg
     android-tools
-    steam-run-free
+    opencode
 
     # media
     vlc
 
     # internet
-    qbittorrent
+    rqbit       # Rust torrent client; `rqbit server start ~/Downloads`, web UI on localhost:3030
 
     # tools
-    flameshot
+    ferrishot   # Rust screenshot tool, replaces flameshot
 
     # office
     libreoffice-qt

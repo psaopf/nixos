@@ -5,11 +5,12 @@
     ../common.nix
     ./hardware-configuration.nix
 
-    ../../modules/gpu.nix      # NVIDIA RTX 3060 Ti, 6.12 LTS kernel, 32-bit GL, gamemode
+    ../../modules/gpu.nix      # NVIDIA RTX 3060 Ti, latest kernel, 32-bit GL, gamemode
     ../../modules/samba.nix
     ../../modules/nix_ld.nix
     ../../modules/esp32.nix
     ../../modules/webcam.nix   # defines my.webcam.enable (off by default)
+    ../../modules/chessbud.nix # helper scripts + self-hosted GitHub runner
   ];
 
   networking.hostName = "desktop";
@@ -28,17 +29,21 @@
     umu-launcher
   ];
 
+  swapDevices = [{
+    device = "/var/lib/swapfile";
+    size = 16 * 1024;  # MB
+    priority = 1;      # lower than zram, so it's used last
+  }];
+
   # No boot menu delay on the desktop.
   boot.loader.timeout = 0;
 
-  # Early KMS: load NVIDIA modules in initrd so plymouth splash hands off
-  # cleanly instead of flickering/falling back to a generic framebuffer
-  # resolution mid-boot. (hardware-configuration.nix sets this list to
-  # empty by default — this list is additive, not a conflict.)
-  boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-
-  services.scx.enable = true;
-  services.scx.scheduler = "scx_lavd";
+  # sched_ext scheduler via scx_loader (services.scx was removed upstream).
+  # Switch at runtime with `scxctl`.
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_lavd";
+  };
 
   # Secondary NTFS drive (desktop only); nofail keeps boot from hanging if it's disconnected
   fileSystems."/mnt/500GB" = {

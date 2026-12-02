@@ -16,6 +16,8 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  services.flatpak.enable = true;
+
   # Prevents the "stateVersion not set" warning on every rebuild.
   system.stateVersion = "26.05";
 
@@ -23,7 +25,8 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     users.p.imports = [
-      ../modules/vscode.nix
+      ../modules/zed.nix
     ];
   };
+
 }

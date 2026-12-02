@@ -11,11 +11,13 @@
   # Safety net: 3-second timeout allows rollback if an update fails
   boot.loader.timeout = 3;
 
-  # Standard kernel for better power management and C-state transitions on laptops
-  boot.kernelPackages = pkgs.linuxPackages;
+  # Kernel: nixpkgs default (no override), for power management / C-states.
 
   # Native Intel power management (SpeedStep / HWP)
   services.power-profiles-daemon.enable = true;
 
-  # sched_ext off: saves CPU overhead on the 2-core / 4-thread processor (scx is off by default)
+  # Intel thermal daemon: throttles smoothly before the firmware hard-throttles.
+  services.thermald.enable = true;
+
+  # sched_ext left off (default): not worth the overhead on the 2-core / 4-thread CPU.
 }

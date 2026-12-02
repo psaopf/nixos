@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 let
   host = config.networking.hostName;
-  edit = path: "sudo codium /etc/nixos/${path} --no-sandbox --user-data-dir /tmp";
+  # Runs as p, so /etc/nixos must be owned by p (sudo chown -R p:users /etc/nixos).
+  edit = path: "zeditor /etc/nixos/${path}";
 
   # r                 -> switch this machine
   # r desktop         -> switch if this IS the desktop, otherwise just build it (safe check)

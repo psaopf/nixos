@@ -2,8 +2,13 @@
 {
   ### GPU (NVIDIA RTX 3060 Ti) ###
 
-  # LTS kernel so the production driver branch builds (zen 7.2.x was too new).
-  boot.kernelPackages = pkgs.linuxPackages_6_12;
+  # Latest mainline kernel; production driver (620.x) builds against it.
+  # Fall back to pkgs.linuxPackages_6_12 (LTS) if a future bump breaks the driver.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Early KMS: load NVIDIA modules in initrd so the plymouth splash hands off
+  # cleanly instead of falling back to a generic framebuffer mid-boot.
+  boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
 
   services.xserver.videoDrivers = [ "nvidia" ];
 

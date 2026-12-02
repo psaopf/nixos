@@ -21,8 +21,7 @@
       enable = true;
       package = pkgs.ungoogled-chromium;
       extensions = [
-        "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin
-        "gighmmpiobklfepjocnamgkkbiglidom" # AdBlock
+        "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite (only blocker)
         "mgngbgbhliflggkamjnpdmegbkidiapm" # Remove YouTube Shorts
         "gebbhagfogifgggkldgodflihgfeippi" # Return YouTube Dislike
       ];
@@ -31,6 +30,10 @@
     ### DESKTOP SETTINGS + SHORTCUTS ###
 
     dconf.settings = {
+      "org/cinnamon/desktop/background" = {
+        picture-uri = "file://${../wallpaper.jpg}";
+        picture-options = "zoom";
+      };
       "org/cinnamon/muffin" = {
         edge-tiling = true;
       };
@@ -52,12 +55,12 @@
       };
       "org/cinnamon/desktop/keybindings/custom-keybindings/custom0" = {
         name = "Open Terminal";
-        command = "ghostty";
+        command = "alacritty";
         binding = [ "<Control><Shift>p" ];
       };
       "org/cinnamon/desktop/keybindings/custom-keybindings/custom1" = {
         name = "Screen Shot";
-        command = "flameshot gui";
+        command = "ferrishot";
         binding = [ "<Super><Shift>s" ];
       };
     };

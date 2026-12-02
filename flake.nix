@@ -2,23 +2,34 @@
   description = "p's NixOS machines (desktop + laptop)";
 
   inputs = {
-    # Must match the channel you're on today (check: sudo nix-channel --list).
-    # nixos-unstable assumed; for stable use nixos-26.05 here and release-26.05 below.
+    # Rolling release.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Home Manager master tracks unstable.
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Latest OpenCode v2 desktop, repackaged from upstream release artifacts.
+    opencode-flake.url = "github:vsgoulart/opencode-flake";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { self, nixpkgs, home-manager, opencode-flake, ... }:
     let
       # Config name must equal networking.hostName so a bare
       # `nixos-rebuild switch --flake /etc/nixos` picks the right one.
       mkHost = name: nixpkgs.lib.nixosSystem {
         modules = [
           home-manager.nixosModules.home-manager
+
+          ({ pkgs, ... }: {
+            # OpenCode 2 desktop GUI. Launcher entry: "OpenCode 2".
+            environment.systemPackages = [
+              opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode-desktop-v2
+            ];
+          })
+
           ./hosts/${name}
         ];
       };
